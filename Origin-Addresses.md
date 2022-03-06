@@ -1,5 +1,3 @@
-# Origin Addresses in Simple Sales Tax
-
 To accurately calculate sales tax, Simple Sales Tax needs to know both the _Origin Address_ and the _Destination Address_ for all orders. These are the address the order is shipping from and the address the order is shipping to, respectively. This document explains how Origin Addresses are used and managed in Simple Sales Tax.
 
 ## Managing Origin Addresses
