@@ -43,6 +43,6 @@ If you still need help after performing these steps please [contact support](htt
 
 TaxCloud requires an origin address to calculate sales tax because some states use the origin of the transaction to determine which tax rules apply for intrastate transactions. The TaxCloud [developer documentation](https://taxcloud.net/developer#what-is-an-address-object) explains it like so:
 
-> TaxCloud requires **both** an _origin _and _destination _address for all Lookup API requests. We understand this may be inconvenient, but it is not our fault.
+> TaxCloud requires **both** an _origin_ and _destination_ address for all Lookup API requests. We understand this may be inconvenient, but it is not our fault.
 >
 > In the US, all interstate (crossing state borders) commerce transactions enjoy consistent tax sourcing rules to the destination of the transaction (the buyer's shipping address, or billing address for digital goods)—this is called _destination sourcing_ in tax-geek circles. However, for intrastate (within a single state) transactions, a handful of states source the tax jurisdiction to the origin of the transaction—this is called _origin sourcing_ in tax-geek circles.
