@@ -41,7 +41,7 @@ If you still need help after performing these steps please [contact support](htt
 
 ### Why does Simple Sales Tax need to know where my orders are shipping from?
 
-TaxCloud requires an origin address to calculate the sales tax for an order because some states use the origin of the transaction to determine which tax rules and rates apply for intrastate transactions. The TaxCloud [developer documentation](https://taxcloud.net/developer#what-is-an-address-object) explains it like so:
+TaxCloud requires an origin address to calculate sales tax because some states use the origin of the transaction to determine which tax rules apply for intrastate transactions. The TaxCloud [developer documentation](https://taxcloud.net/developer#what-is-an-address-object) explains it like so:
 
 > TaxCloud requires **both** an _origin _and _destination _address for all Lookup API requests. We understand this may be inconvenient, but it is not our fault.
 >
