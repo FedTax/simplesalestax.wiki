@@ -28,6 +28,8 @@ Simple Sales Tax will first look for an Origin Address in the customer's state. 
 
 If there are no Origin Addresses in the customer's state, Simple Sales Tax will select the first address from all addresses configured for the product.
 
+Developers can change the default behavior and implement more sophisticated logic for choosing the right origin address with the [wootax_origin_address](https://github.com/bporcelli/simplesalestax/wiki/Simple-Sales-Tax-Filters#wootax_origin_address) filter.
+
 ### My TaxCloud Location is not showing in the Origin Address list on the settings page. Help!
 
 Simple Sales Tax loads the latest [Locations](https://taxcloud.com/go/locations) from your TaxCloud account when the plugin settings are saved. If you've recently made changes to the Locations in your account they may not appear immediately.
