@@ -105,27 +105,38 @@ function sst_change_tic_for_product_variation( $tice, $product_id, $variation_id
 add_filter( 'wootax_product_tic', 'sst_change_tic_for_product_variation', 10, 3 );
 ```
 
-## wootax_shipping_tic
+## sst_shipping_tic
 
-Set the Taxability Information Code (TIC) used for shipping charges. By default the TIC 11010 (Transportation, shipping, postage, and similar charges) is used.
+Set the Taxability Information Code (TIC) used for shipping charges. By default the TIC selected on the plugin settings page under Advanced Settings is used.
 
 ### Example
 
 ```php
 /**
- * Change the TIC for shipping charges to "Handling, crating, packing, preparation
- * for mailing or delivery, and similar charges." (11000)
+ * Change the default TIC for shipping charges. 
  *
  * @param string $shipping_tic TIC for shipping charges.
+ * @param string $method_id    Shipping method ID.
  *
  * @return string New TIC for shipping charges.
  */
-function sst_change_shipping_tic( $shipping_tic ) {
-    return '11000';
+function sst_change_shipping_tic( $shipping_tic, $method_id ) {
+    if ( 'flat_rate' === $method_id ) {
+        // 11000 - "Handling, crating, packing, preparation for mailing or delivery, and similar charges".   
+        return '11000';
+    } else if ( 'usps' === $method_id ) {
+        // 11011 - "Transportation, shipping, postage, and similar charges by USPS".
+        return '11011';
+    }
+
+    // Use default from plugin settings.
+    return $shipping_tic;
 }
 
-add_filter( 'wootax_shipping_tic', 'sst_change_shipping_tic' );
+add_filter( 'sst_shipping_tic', 'sst_change_shipping_tic', 10, 2 );
 ```
+
+> **Note:** `sst_shipping_tic` replaces `wootax_shipping_tic`, which was deprecated in Simple Sales Tax 7.0.
 
 ## wootax_fee_tic
 
